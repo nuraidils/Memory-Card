@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Memory Card Game</title>
+
+        <!-- link css -->
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <main class="game">
+            <h1>Memory Card Game</h1>
+
+            <!-- statistik -->
+            <section class="stats">
+                <p>Langkah: <span id="moves">0</span></p>
+                <p>Pasangan: <span id="pairs">0</span></p>
+            </section>
+
+            <!-- area board game -->
+            <div id="board-game" class="board-game"></div>
+
+            <button id="btnRestart">Mulai Ulang</button>
+            <p id="message"></p>
+        </main>
+
+        <!-- link js -->
+        <script src="script.js" defer></script>
+    </body>
+</html>

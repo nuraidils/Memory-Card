@@ -1,0 +1,51 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f5fb;
+    color: #20243e;
+    margin: 0;
+    padding: 24px;
+}
+
+.game {
+    max-width: 480px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.board-game {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 24px 0;
+}
+
+.card {
+    aspect-ratio: 1;
+    border: none;
+    border-radius: 12px;
+    background: #6574df;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+.card.flipped,
+.card.matched {
+    background: white;
+    color: #20243e;
+    box-shadow: inset 0 0 0 2px #6574df;
+}
+
+.card.matched {
+    background: #d9f7e7;
+    cursor: default;
+}
+
+button:focus-visible {
+    outline: 3px solid #f0a72f;
+    outline-offset: 3px;
+}
