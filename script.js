@@ -7,9 +7,9 @@ let cards = [...symbols, ...symbols] //
 
 function shuffle(array) {
     for (let i = array.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1))
+        const j = Math.floor(Math.random() * (i + 1));
 
-        ;[array[i], array[j]] = [array[j], array[i]]
+        [array[i], array[j]] = [array[j], array[i]]
     }
 
     return array
@@ -22,6 +22,8 @@ let lockBoard = false
 
 let moves = 0
 let matchedPairs = 0
+
+let flipTimeout
 
 // mengambil elemen dari html
 const board = document.querySelector('#board-game')
@@ -85,7 +87,7 @@ function checkMatch() {
     } else {
         lockBoard = true
 
-        setTimeout(() => {
+        flipTimeout = setTimeout(() => {
             firstCard.textContent = "?"
             secondCard.textContent = "?"
 
@@ -98,6 +100,7 @@ function checkMatch() {
 }
 
 function resetTurn() {
+    clearTimeout(flipTimeout)
     firstCard = null
     secondCard = null
     lockBoard = false
