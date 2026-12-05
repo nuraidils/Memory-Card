@@ -128,3 +128,8 @@ body {
     outline: 3px solid #f0a72f;
     outline-offset: 3px;
 }
+
+#leaderboard-list {
+    list-style-type: none;
+    padding-left: 0;
+}
