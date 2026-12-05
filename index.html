@@ -9,7 +9,17 @@
         <link rel="stylesheet" href="style.css" />
     </head>
     <body>
-        <main class="game">
+        <section class="dialog-container">
+            <div class="dialog">
+                <h4 class="judul">Masukkan nama pemain</h4>
+                <div class="form">
+                    <input type="text" name="username" id="username" minlength="3" placeholder="Contoh: dils" />
+                    <button id="btnSubmit" class="btnSubmit" disabled>Mulai</button>
+                </div>
+            </div>
+        </section>
+
+        <main class="game hidden">
             <h1>Memory Card Game</h1>
 
             <!-- statistik -->
@@ -24,6 +34,12 @@
             <button id="btnRestart">Mulai Ulang</button>
             <p id="message"></p>
         </main>
+        
+        <section class="leaderboard">
+            <h2>Leaderboard</h2>
+
+            <ol class="leaderboard-list"></ol>
+        </section>
 
         <!-- link js -->
         <script src="script.js" defer></script>

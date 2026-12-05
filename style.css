@@ -10,10 +10,81 @@ body {
     padding: 24px;
 }
 
+.hidden {
+    display: none !important; 
+}
+
+.dialog-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: calc(100vh - 48px);
+    transition: all ease-in-out .3s;
+}
+
+.dialog {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #6574df;
+    width: 568px;
+    padding: 24px 0;
+    border-radius: 12px;
+}
+
+.judul {
+    margin-bottom: 18px;
+    margin-top: 0;
+    font-size: 1.3rem;
+}
+
+.form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#username {
+    width: 55%;
+    margin-bottom: 10px;
+    padding: 12px 12px;
+    border-radius: 8px;
+    border: 2px solid #20243e;
+    font-size: 1rem;
+    transition: border-color ease-in-out .2s;
+}
+
+#username:focus {
+    border: 2px solid #f0a72f;
+    outline: none;
+}
+
+.btnSubmit {
+    border-radius: 5px;
+    padding: 6px 0;
+    width: 55%;
+    border: none;
+    transition: all ease-in-out .2s;
+}
+
+.btnSubmit:hover {
+    background-color: #20243e;
+    color: #6574df;
+    cursor: pointer;
+}
+
+.btnSubmit:disabled {
+    cursor: not-allowed;
+}
+
 .game {
     max-width: 480px;
     margin: 0 auto;
     text-align: center;
+    transition: all ease-in-out .3s;
 }
 
 .board-game {
@@ -45,7 +116,7 @@ body {
     cursor: default;
 }
 
-button:focus-visible {
+.card:focus-visible {
     outline: 3px solid #f0a72f;
     outline-offset: 3px;
 }

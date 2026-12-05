@@ -26,10 +26,32 @@ let matchedPairs = 0
 let flipTimeout
 
 // mengambil elemen dari html
+const main = document.querySelector('.game')
+const dialog = document.querySelector('.dialog-container')
 const board = document.querySelector('#board-game')
 const movesDisplay = document.querySelector('#moves')
 const pairsDisplay = document.querySelector('#pairs')
 const message = document.querySelector('#message')
+const inputUsrnm = document.getElementById('username')
+const btnMulai = document.getElementById('btnSubmit')
+const leaderboardList = document.getElementById('leaderboard-list')
+
+const LEADERBOARD_KEY = 'memory-card'
+const MAX_LEADERBOARD = 10
+
+let currentPlayer = ""
+
+btnMulai.addEventListener('click', () => {
+    currentPlayer = inputUsrnm.value.trim();
+    main.classList.remove('hidden')
+    dialog.classList.add('hidden')
+    normalizeName()
+})
+
+// normalisasi nama siswa
+function normalizeName() {
+    return currentPlayer.trim().replace(/\s+/g, " ").toLowerCase()
+}
 
 function createCards() {
     board.innerHTML = ""
@@ -121,6 +143,10 @@ function restartGame() {
 
     createCards()
 }
+
+inputUsrnm.addEventListener('input', () => {
+    btnMulai.disabled = inputUsrnm.value.trim().length < 3;
+});
 
 document.querySelector("#btnRestart").addEventListener('click', restartGame)
 
